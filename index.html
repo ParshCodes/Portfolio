@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>parshav@folio: ~</title>
+<meta name="description" content="Parshav Pagaria — Software Engineer & ML Researcher. Pick a terminal or GitHub-style portfolio.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%2312132a%22/><text x=%2250%22 y=%2266%22 font-size=%2258%22 text-anchor=%22middle%22 fill=%22%2345e0d0%22 font-family=%22monospace%22>&gt;_</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-nebula">
+
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+
+<!-- ============ CHOOSER SCREEN ============ -->
+<section id="chooser" class="chooser">
+  <div class="chooser-inner">
+    <div class="chooser-badge">&gt;_</div>
+    <h1 class="chooser-title">How do you want to look around?</h1>
+    <p class="chooser-sub">Same portfolio, two interfaces. Switch anytime.</p>
+
+    <div class="chooser-options">
+      <button class="choice-card" data-view="github" id="choiceGithub">
+        <span class="choice-icon" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </span>
+        <span class="choice-name">GitHub-style</span>
+        <span class="choice-desc">Profile card, pinned repos, a familiar layout.</span>
+      </button>
+
+      <button class="choice-card" data-view="terminal" id="choiceTerminal">
+        <span class="choice-icon" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+        </span>
+        <span class="choice-name">Terminal</span>
+        <span class="choice-desc">Type commands, explore it like a shell.</span>
+      </button>
+    </div>
+
+    <button class="chooser-skip" id="chooserSkip">skip, surprise me →</button>
+  </div>
+</section>
+
+<!-- ============ LIGHTNING TRANSITION ============ -->
+<div id="lightning" class="lightning" aria-hidden="true">
+  <div class="lightning-flash"></div>
+  <svg class="lightning-bolt" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+    <path id="boltPath" d="M110 0 L60 130 L100 130 L45 300 L150 110 L102 110 Z" />
+  </svg>
+</div>
+
+<!-- ============ TERMINAL VIEW ============ -->
+<main class="term-wrap view hidden" id="terminalView">
+  <div class="term" id="term">
+
+    <div class="term-bar" id="termBar">
+      <div class="term-dots">
+        <span class="dot dot-a"></span>
+        <span class="dot dot-b"></span>
+        <span class="dot dot-c"></span>
+      </div>
+      <div class="term-title">parshav<span class="term-title-at">@</span>folio<span class="term-title-sep">:</span><span class="term-title-path">~</span></div>
+      <div class="term-actions">
+        <button class="icon-btn" id="switchToGithub" title="Switch to GitHub-style view" aria-label="Switch to GitHub-style view">⇄</button>
+        <button class="icon-btn" id="modeBtn" title="Toggle light / dark mode" aria-label="Toggle light or dark mode">☾</button>
+        <button class="theme-btn" id="themeBtn" title="Cycle theme" aria-label="Cycle color theme">◐</button>
+      </div>
+    </div>
+
+    <div class="term-body" id="termBody" tabindex="-1">
+      <div class="term-output" id="output"></div>
+
+      <div class="term-inputline">
+        <span class="prompt">
+          <span class="prompt-user">parshav</span><span class="prompt-at">@</span><span class="prompt-host">folio</span><span class="prompt-colon">:</span><span class="prompt-path">~</span><span class="prompt-dollar">$</span>
+        </span>
+        <input type="text" id="cmdInput" class="cmd-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command input" />
+      </div>
+    </div>
+
+    <div class="term-footer">
+      <span>type <button class="inline-cmd" data-cmd="help">help</button> to get started</span>
+      <span class="term-footer-links">
+        <a href="https://github.com/ParshCodes" target="_blank" rel="noopener">github</a>
+        <span class="dotsep">·</span>
+        <a href="https://www.linkedin.com/in/parshav-pagaria-66aa94205" target="_blank" rel="noopener">linkedin</a>
+        <span class="dotsep">·</span>
+        <button class="inline-cmd" id="switchToGithub2">github-style view</button>
+      </span>
+    </div>
+
+  </div>
+
+  <p class="tap-hint" id="tapHint">tap anywhere to type</p>
+</main>
+
+<!-- ============ GITHUB-STYLE VIEW ============ -->
+<main class="gh-wrap view hidden" id="githubView">
+  <div class="gh-page">
+
+    <div class="gh-switch-group">
+      <button class="icon-btn" id="modeBtn2" title="Toggle light / dark mode" aria-label="Toggle light or dark mode">☾</button>
+      <button class="icon-btn" id="switchToTerminal" title="Switch to terminal view" aria-label="Switch to terminal view">⇄ terminal</button>
+    </div>
+
+    <header class="gh-header">
+      <div class="gh-avatar" id="ghAvatar">PP</div>
+      <div class="gh-headtext">
+        <h1 class="gh-name" id="ghName">Parshav Pagaria</h1>
+        <div class="gh-handle" id="ghHandle">@ParshCodes</div>
+        <p class="gh-bio" id="ghBio">Software developer · Love Coding.</p>
+        <div class="gh-meta" id="ghMeta"></div>
+        <div class="gh-links" id="ghLinks"></div>
+      </div>
+      <div class="gh-stats" id="ghStats"></div>
+    </header>
+
+    <section class="gh-section">
+      <h2 class="gh-h2"><span class="gh-h2-icon">📌</span> Pinned</h2>
+      <div class="gh-repo-grid" id="ghRepoGrid"></div>
+    </section>
+
+    <section class="gh-section">
+      <h2 class="gh-h2"><span class="gh-h2-icon">🧭</span> Experience &amp; research</h2>
+      <div class="gh-readme" id="ghExperience"></div>
+    </section>
+
+    <section class="gh-section">
+      <h2 class="gh-h2"><span class="gh-h2-icon">🛠️</span> Skills</h2>
+      <div class="gh-readme" id="ghSkills"></div>
+    </section>
+
+    <footer class="gh-footer">
+      <span>built with a terminal, browsed like a profile</span>
+      <button class="inline-cmd" id="switchToTerminal2">try the terminal instead</button>
+    </footer>
+
+  </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
